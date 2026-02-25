@@ -6,7 +6,7 @@ import { Order } from '../models/order.model';
 @Injectable({ providedIn: 'root' })
 export class OrderService {
 
-  private readonly API = 'http://localhost:3000/orders';
+  private readonly API = 'https://pedidos-backend-hn2j.onrender.com/orders';
 
   constructor(private http: HttpClient) { }
 

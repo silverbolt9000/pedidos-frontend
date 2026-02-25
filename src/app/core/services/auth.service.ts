@@ -10,7 +10,7 @@ interface LoginResponse {
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:3000/auth';
+  private apiUrl = 'https://pedidos-backend-hn2j.onrender.com/auth';
 
   constructor(private http: HttpClient) { }
 

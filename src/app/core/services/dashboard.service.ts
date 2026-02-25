@@ -5,7 +5,7 @@ import { Observable, forkJoin } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
 
-  private api = 'http://localhost:3000';
+  private api = 'https://pedidos-backend-hn2j.onrender.com';
 
   constructor(private http: HttpClient) { }
 

@@ -15,7 +15,7 @@ export class ProductService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/products';
+  private apiUrl = 'https://pedidos-backend-hn2j.onrender.com/products';
 
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(this.apiUrl);
