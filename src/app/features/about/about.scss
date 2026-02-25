@@ -1,0 +1,32 @@
+.about-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: sans-serif;
+  font-size: medium;
+}
+
+.profile-card,
+.contact-card {
+  padding: 16px;
+  font-size: 600;
+
+}
+
+.description {
+  font-weight: 500;
+  margin-bottom: 12px;
+  font-family: sans-serif;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+a[mat-button] {
+  justify-content: flex-start;
+}

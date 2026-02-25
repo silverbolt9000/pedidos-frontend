@@ -1,0 +1,179 @@
+<div class="order-form-container">
+
+  <mat-card class="order-card">
+
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>shopping_cart</mat-icon>
+        Novo Pedido
+      </mat-card-title>
+      <mat-card-subtitle>Preencha as informações do pedido</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <form [formGroup]="form">
+
+        <!-- Seção: Cliente -->
+        <div class="form-section">
+          <h3>
+            <mat-icon>person</mat-icon>
+            Informações do Cliente
+          </h3>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nome do Cliente</mat-label>
+            <input matInput formControlName="customerName" placeholder="Digite o nome do cliente">
+            <mat-icon matPrefix>badge</mat-icon>
+            <mat-error *ngIf="form.get('customerName')?.hasError('required')">
+              Nome do cliente é obrigatório
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Seção: Adicionar Produto -->
+        <div class="form-section add-product-section">
+
+          <h3>
+            <mat-icon>add_shopping_cart</mat-icon>
+            Adicionar Produto
+          </h3>
+
+          <div class="add-product-grid">
+
+            <mat-form-field appearance="outline" class="product-select">
+              <mat-label>Selecione um produto</mat-label>
+              <mat-select #productSelect>
+                <mat-option *ngFor="let product of products" [value]="product">
+                  <span>{{ product.name }}</span>
+                  <span class="product-price">R$ {{ product.price | number:'1.2-2' }}</span>
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>inventory_2</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="quantity-input">
+              <mat-label>Quantidade</mat-label>
+              <input matInput type="number" #quantityInput min="1" value="1"
+                (keyup.enter)="addItem(productSelect.value, +quantityInput.value)">
+              <mat-icon matPrefix>counter_1</mat-icon>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" class="add-button" type="button" [disabled]="!productSelect.value"
+              (click)="addItem(productSelect.value, +quantityInput.value);
+                       productSelect.value = null;
+                       quantityInput.value = '1'">
+              <mat-icon>add</mat-icon>
+              Adicionar
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Seção: Itens do Pedido -->
+        <div class="form-section items-section" *ngIf="items.length > 0">
+
+          <h3>
+            <mat-icon>list_alt</mat-icon>
+            Itens do Pedido
+          </h3>
+
+          <div class="table-container">
+            <table mat-table [dataSource]="itemsArray" class="items-table"> <!-- Alterado aqui: items.controls -->
+
+              <!-- Coluna: Produto -->
+              <ng-container matColumnDef="product">
+                <th mat-header-cell *matHeaderCellDef> Produto </th>
+                <td mat-cell *matCellDef="let control"> <!-- Alterado de 'let item' para 'let control' -->
+                  <div class="product-info">
+                    <mat-icon>inventory</mat-icon>
+                    {{ control.value.product.name }}
+                  </div>
+                </td>
+              </ng-container>
+
+              <!-- Coluna: Preço Unitário -->
+              <ng-container matColumnDef="unitPrice">
+                <th mat-header-cell *matHeaderCellDef> Preço Unit. </th>
+                <td mat-cell *matCellDef="let control" class="price-cell"> <!-- Alterado -->
+                  R$ {{ control.value.product.price | number:'1.2-2' }}
+                </td>
+              </ng-container>
+
+              <!-- Coluna: Quantidade -->
+              <ng-container matColumnDef="quantity">
+                <th mat-header-cell *matHeaderCellDef> Quantidade </th>
+                <td mat-cell *matCellDef="let control" class="quantity-cell"> <!-- Alterado -->
+                  {{ control.value.quantity }}
+                </td>
+              </ng-container>
+
+              <!-- Coluna: Total -->
+              <ng-container matColumnDef="total">
+                <th mat-header-cell *matHeaderCellDef> Total </th>
+                <td mat-cell *matCellDef="let control" class="total-cell"> <!-- Alterado -->
+                  R$ {{ (control.value.product.price * control.value.quantity) | number:'1.2-2' }}
+                </td>
+              </ng-container>
+
+              <!-- Coluna: Ações -->
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef> </th>
+                <td mat-cell *matCellDef="let control; let i = index" class="actions-cell"> <!-- Alterado -->
+                  <button mat-icon-button color="warn" type="button" matTooltip="Remover item" (click)="removeItem(i)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="['product', 'unitPrice', 'quantity', 'total', 'actions']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['product', 'unitPrice', 'quantity', 'total', 'actions'];"></tr>
+
+            </table>
+          </div>
+
+          <div class="order-total">
+            <div class="total-label">Total do Pedido:</div>
+            <div class="total-value">
+              R$ {{ calculateTotal() | number:'1.2-2' }}
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Seção: Observações (opcional) -->
+        <div class="form-section" *ngIf="items.length > 0">
+          <h3>
+            <mat-icon>notes</mat-icon>
+            Observações
+          </h3>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Observações do pedido (opcional)</mat-label>
+            <textarea matInput formControlName="notes" rows="2"
+              placeholder="Adicione observações sobre o pedido..."></textarea>
+            <mat-icon matPrefix>comment</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <!-- Ações do Formulário -->
+        <div class="form-actions">
+          <button mat-stroked-button class="cancel-btn" type="button" routerLink="/orders">
+            <mat-icon>close</mat-icon>
+            Cancelar
+          </button>
+
+          <button mat-raised-button color="primary" class="submit-btn" type="button"
+            [disabled]="form.invalid || items.length === 0" (click)="submit()">
+            <mat-icon>save</mat-icon>
+            Salvar Pedido
+          </button>
+        </div>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

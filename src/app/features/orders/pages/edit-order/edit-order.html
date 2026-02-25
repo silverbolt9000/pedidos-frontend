@@ -1,0 +1,29 @@
+<div class="edit-container" *ngIf="order">
+
+  <h2>Editar Pedido</h2>
+
+  <div class="order-info">
+    <p><strong>Cliente:</strong> {{ order.customerName }}</p>
+    <p><strong>Pedido Nº:</strong> {{ order.orderNumber }}</p>
+    <p><strong>Total:</strong> R$ {{ order.total }}</p>
+  </div>
+
+  <form [formGroup]="form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Situação</mat-label>
+      <mat-select formControlName="status">
+        <mat-option *ngFor="let s of statuses" [value]="s">
+          {{ s }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" (click)="save()">
+        Salvar Alteração
+      </button>
+    </div>
+
+  </form>
+</div>

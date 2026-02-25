@@ -1,0 +1,13 @@
+<div class="dashboard-container" *ngIf="data">
+
+  <app-kpi-cards [metrics]="data.metrics" [comparison]="data.comparison">
+  </app-kpi-cards>
+
+  <div class="charts-row">
+    <app-revenue-chart [data]="data.revenue"></app-revenue-chart>
+    <app-status-chart [data]="data.status"></app-status-chart>
+  </div>
+
+  <app-top-products [data]="data.topProducts"></app-top-products>
+
+</div>

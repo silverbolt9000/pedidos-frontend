@@ -1,0 +1,36 @@
+<mat-card class="top-products-card">
+
+  <div class="card-header">
+    <h3>Top Produtos</h3>
+    <span *ngIf="data?.length">{{ data.length }} itens</span>
+  </div>
+
+  <div *ngIf="!data?.length" class="empty-state">
+    Nenhum produto encontrado
+  </div>
+
+  <div *ngIf="data?.length" class="products-list">
+    <div *ngFor="let product of data; let i = index" class="product-item">
+
+      <div class="product-info">
+        <div class="rank">
+          {{ i + 1 }}
+        </div>
+
+        <div class="details">
+          <div class="name">
+            {{ product.name }}
+          </div>
+          <div class="meta">
+            {{ product.quantity }} vendidos
+          </div>
+        </div>
+      </div>
+
+      <mat-progress-bar mode="determinate" [value]="getPercentage(product.quantity)">
+      </mat-progress-bar>
+
+    </div>
+  </div>
+
+</mat-card>

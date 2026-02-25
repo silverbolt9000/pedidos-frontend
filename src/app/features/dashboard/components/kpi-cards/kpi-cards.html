@@ -1,0 +1,51 @@
+<div class="kpi-grid">
+
+  <mat-card class="kpi-card">
+    <div class="kpi-icon blue">
+      <mat-icon>receipt_long</mat-icon>
+    </div>
+    <div class="kpi-content">
+      <span class="kpi-value">{{ metrics?.totalOrders }}</span>
+      <span class="kpi-label">Pedidos</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="kpi-card">
+    <div class="kpi-icon green">
+      <mat-icon>attach_money</mat-icon>
+    </div>
+    <div class="kpi-content">
+      <span class="kpi-value">
+        R$ {{ metrics?.totalRevenue | number:'1.2-2' }}
+      </span>
+      <span class="kpi-label">Faturamento</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="kpi-card">
+    <div class="kpi-icon purple">
+      <mat-icon>trending_up</mat-icon>
+    </div>
+    <div class="kpi-content">
+      <span class="kpi-value">
+        R$ {{ metrics?.averageTicket | number:'1.2-2' }}
+      </span>
+      <span class="kpi-label">Ticket Médio</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="kpi-card">
+    <div class="kpi-icon" [ngClass]="growth >= 0 ? 'green' : 'red'">
+      <mat-icon>
+        {{ growth >= 0 ? 'arrow_upward' : 'arrow_downward' }}
+      </mat-icon>
+    </div>
+    <div class="kpi-content">
+      <span class="kpi-value">
+        {{ growth }}%
+      </span>
+      <span class="kpi-label">Crescimento Mensal</span>
+    </div>
+  </mat-card>
+
+</div>

@@ -1,0 +1,16 @@
+<mat-card class="status-card">
+
+  <div class="card-header">
+    <h3>Status dos Pedidos</h3>
+  </div>
+
+  <div *ngIf="!data?.length" class="empty-state">
+    Nenhum dado disponível
+  </div>
+
+  <div *ngIf="data?.length" class="chart-wrapper">
+    <canvas baseChart [data]="chartData" type="doughnut" [options]="chartOptions">
+    </canvas>
+  </div>
+
+</mat-card>
